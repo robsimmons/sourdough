@@ -69,8 +69,8 @@ function regeneratePackageLock() {
   console.log("Regenerating package-lock.json via npm install");
   rmSync("package-lock.json", { force: true });
   for (const dir of globSync(["node_modules", "*/node_modules"])) {
-    renameSync(dir, `${dir}_tmp`)
-    rmSync(`${dir}_tmp`, { recursive: true, force: true })
+    renameSync(dir, `${dir}_tmp`);
+    rmSync(`${dir}_tmp`, { recursive: true, force: true });
   }
 
   // --min-release-age provides some protection against supply chain attacks
